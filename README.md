@@ -7,7 +7,7 @@ An online marketplace wants to know: are late deliveries hurting customers, wher
 - The weak link is transit. In 77.7% of late orders, the seller had shipped on time.
 - Rio de Janeiro gets 12.8% of deliveries but 22.9% of late orders, mostly in three peak months.
 
-**[See the case-study site](https://vppatel4.github.io/WeakLink/)** or **[read the one-page decision memo](docs/decision_memo.md)**.
+The [one-page decision memo](docs/decision_memo.md) has the full recommendation.
 
 ## The Power BI report
 
@@ -110,6 +110,8 @@ make export    # write CSV files for Power BI
 make site      # build the case-study site
 ```
 
+To open the site on your computer, run `npm run dev` in the `site` folder and open the address it prints. The site's data is already in the repository, so on a fresh copy you only need `npm ci` first, without the database.
+
 On Windows, run the commands from Git Bash. `make excel` creates the workbook again, but without its PivotTable sheet.
 
 To refresh the Power BI report on another computer, change its `DataFolder` parameter to the path of your `exports` folder.
@@ -123,5 +125,5 @@ To refresh the Power BI report on another computer, change its `DataFolder` para
 | Analysis | SQL, SciPy, matplotlib, Jupyter |
 | Dashboard | Power BI (Power Query, DAX) |
 | Spreadsheet | Excel, openpyxl |
-| Site | React, TypeScript, Vite, Recharts, GitHub Pages |
+| Site | React, TypeScript, Vite, Recharts |
 | Checks | pytest, GitHub Actions |
