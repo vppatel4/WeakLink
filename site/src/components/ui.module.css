@@ -1,0 +1,45 @@
+.panel {
+  min-width: 0;
+  padding: 24px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-line);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(10, 7, 5, 0.35);
+}
+.panel h2 { margin-bottom: 4px; }
+.note { color: var(--sand); font-size: 0.9375rem; margin-bottom: 16px; }
+.soWhat { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--glass-line); }
+.soWhat b { font: 400 1.25rem/1 var(--heading); color: var(--gold); margin-right: 8px; }
+
+.tile {
+  padding: 20px 20px 16px;
+  background: linear-gradient(180deg, #54433a, #3d3029);
+  border-radius: 24px;
+  box-shadow: 0 10px 20px rgba(10, 7, 5, 0.5), inset 0 2px 2px rgba(255, 244, 230, 0.16), inset 0 -6px 12px rgba(10, 7, 5, 0.28);
+}
+.tile strong { display: block; font: 500 1.75rem/1.2 var(--mono); letter-spacing: -0.03em; }
+.tile span { color: #dccbb5; font-size: 0.875rem; }
+
+.button {
+  display: inline-block; padding: 12px 24px;
+  color: var(--espresso); background: linear-gradient(180deg, #eb937a, #dd7559);
+  font: 600 1rem/1.4 var(--body); text-decoration: none; border-radius: 18px;
+  box-shadow: 0 8px 16px rgba(10, 7, 5, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.35), inset 0 -4px 8px rgba(110, 40, 22, 0.35);
+  transition: transform 120ms, box-shadow 120ms;
+}
+.button:hover { color: var(--espresso); }
+.button:active { transform: translateY(3px); box-shadow: 0 2px 4px rgba(10, 7, 5, 0.5), inset 0 4px 8px rgba(110, 40, 22, 0.5); }
+
+.intro { display: grid; gap: 16px; margin-bottom: 40px; }
+.intro p { color: var(--sand); font-size: 1.1875rem; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.table th { color: var(--sand); font-weight: 500; }
+.table th, .table td { padding: 8px 12px 8px 0; text-align: left; border-bottom: 1px solid rgba(255, 244, 230, 0.1); vertical-align: top; }
+.table .num { font-family: var(--mono); font-size: 0.875rem; text-align: right; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+.details { margin-top: 12px; }
+.details summary { cursor: pointer; color: var(--sand); font-size: 0.875rem; }
+.tooltip { padding: 8px 12px; background: #2b2420; border: 1px solid var(--glass-line); border-radius: 12px; font-size: 0.875rem; }
+.tooltip b { font-family: var(--mono); font-weight: 500; }
