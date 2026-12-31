@@ -27,7 +27,7 @@ def get_engine():
             "postgresql+psycopg",
             username=s["POSTGRES_USER"],
             password=s["POSTGRES_PASSWORD"],
-            host=s.get("POSTGRES_HOST", "localhost"),
+            host=s.get("POSTGRES_HOST", "127.0.0.1"),
             port=int(s["POSTGRES_PORT"]),
             database=s["POSTGRES_DB"],
         )
