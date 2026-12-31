@@ -132,3 +132,24 @@ ALTER TABLE mart.fact_order_items
     ADD FOREIGN KEY (seller_id) REFERENCES mart.dim_seller,
     ADD FOREIGN KEY (customer_id) REFERENCES mart.dim_customer,
     ADD FOREIGN KEY (purchase_date) REFERENCES mart.dim_date;
+
+-- Seller group: sellers split into 10 equal groups by number of late orders
+-- (1 = most). Stored here so SQL and Power BI always use the same groups.
+-- Sellers with no single-seller delivered order have no group.
+ALTER TABLE mart.dim_seller ADD COLUMN seller_group INT;
+WITH sellers AS (
+    SELECT seller_id, COUNT(*) AS delivered_orders,
+           COUNT(*) FILTER (WHERE is_late) AS late_orders
+    FROM mart.fact_orders
+    WHERE is_delivered AND seller_id IS NOT NULL
+    GROUP BY seller_id
+),
+grouped AS (
+    SELECT seller_id,
+           NTILE(10) OVER (ORDER BY late_orders DESC, delivered_orders DESC, seller_id) AS seller_group
+    FROM sellers
+)
+UPDATE mart.dim_seller d
+SET seller_group = g.seller_group
+FROM grouped g
+WHERE g.seller_id = d.seller_id;
