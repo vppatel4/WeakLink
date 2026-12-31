@@ -1,0 +1,224 @@
+// WeakLink: DAX measures for the Power BI report.
+// A measure is calculated when a visual asks for it, using the filters on that visual.
+// A calculated column is worked out once per row, when the data is loaded.
+
+// ---------------------------------------------------------------------------
+// Basic counts and sums
+// ---------------------------------------------------------------------------
+
+// Every order placed, whatever its status.
+Orders = COUNTROWS ( fact_orders )
+
+// Orders that arrived and have a delivery date.
+Delivered Orders = CALCULATE ( [Orders], fact_orders[is_delivered] = TRUE () )
+
+// Delivered orders that arrived after the promised date.
+Late Orders = CALCULATE ( [Orders], fact_orders[is_late] = TRUE () )
+
+// Total item price, without canceled or unavailable orders.
+GMV = CALCULATE ( SUM ( fact_orders[total_price] ), fact_orders[is_sales_order] = TRUE () )
+
+// Total shipping cost for the same orders as GMV.
+Freight = CALCULATE ( SUM ( fact_orders[total_freight] ), fact_orders[is_sales_order] = TRUE () )
+
+// Shipping as a share of what customers paid. DIVIDE avoids an error when the total is zero.
+Freight Share = DIVIDE ( [Freight], [GMV] + [Freight] )
+
+// ---------------------------------------------------------------------------
+// Delivery KPIs
+// ---------------------------------------------------------------------------
+
+// Share of delivered orders that were late. Adding 0 shows 0% instead of an empty cell when nothing was late.
+Late Rate = DIVIDE ( [Late Orders] + 0, [Delivered Orders] )
+
+// Share of delivered orders that arrived by the promised date.
+On-Time Rate = DIVIDE ( [Delivered Orders] - [Late Orders], [Delivered Orders] )
+
+// Average days from purchase to delivery. AVERAGE skips blanks, so undelivered orders are left out.
+Avg Delivery Days = AVERAGE ( fact_orders[delivery_days] )
+
+// How late the late orders were. The gap is negative for late orders, so the sign is flipped.
+Avg Days Late = - CALCULATE ( AVERAGE ( fact_orders[estimate_gap_days] ), fact_orders[is_late] = TRUE () )
+
+// Average days between the promise and the arrival. Positive means early.
+Avg Estimate Gap = AVERAGE ( fact_orders[estimate_gap_days] )
+
+// Average days from purchase to carrier handoff.
+Avg Seller Days = AVERAGE ( fact_orders[seller_days] )
+
+// Average days from carrier handoff to the customer.
+Avg Transit Days = AVERAGE ( fact_orders[transit_days] )
+
+// ---------------------------------------------------------------------------
+// Customer KPIs
+// ---------------------------------------------------------------------------
+
+// Delivered orders with a review.
+Reviewed Orders = CALCULATE ( COUNT ( fact_orders[review_score] ), fact_orders[is_delivered] = TRUE () )
+
+// Average stars for delivered orders.
+Avg Review Score = CALCULATE ( AVERAGE ( fact_orders[review_score] ), fact_orders[is_delivered] = TRUE () )
+
+// Average stars when the order was on time.
+Avg Review On Time = CALCULATE ( [Avg Review Score], fact_orders[is_late] = FALSE () )
+
+// Average stars when the order was late.
+Avg Review Late = CALCULATE ( [Avg Review Score], fact_orders[is_late] = TRUE () )
+
+// Share of reviewed orders with 1 or 2 stars.
+Low Review Rate =
+DIVIDE (
+    CALCULATE ( [Reviewed Orders], fact_orders[review_score] <= 2 ),
+    [Reviewed Orders]
+)
+
+// Share of customers with two or more sales orders.
+Repeat Customer Rate =
+VAR OrdersPerCustomer =
+    FILTER (
+        ADDCOLUMNS (
+            VALUES ( dim_customer[customer_unique_id] ),
+            "OrderCount", CALCULATE ( [Orders], fact_orders[is_sales_order] = TRUE () )
+        ),
+        [OrderCount] >= 1
+    )
+RETURN
+    DIVIDE (
+        COUNTROWS ( FILTER ( OrdersPerCustomer, [OrderCount] >= 2 ) ),
+        COUNTROWS ( OrdersPerCustomer )
+    )
+
+// ---------------------------------------------------------------------------
+// Time intelligence
+// ---------------------------------------------------------------------------
+
+// GMV one month earlier. DATEADD moves the current dates back by a month.
+GMV Last Month = CALCULATE ( [GMV], DATEADD ( dim_date[date], -1, MONTH ) )
+
+// Month-over-month change in GMV. Starts in February 2017, because December 2016 had only one order.
+GMV MoM % =
+IF (
+    MIN ( dim_date[date] ) > DATE ( 2017, 1, 1 ),
+    DIVIDE ( [GMV] - [GMV Last Month], [GMV Last Month] )
+)
+
+// Running GMV from January to the current date in the same year.
+GMV YTD = TOTALYTD ( [GMV], dim_date[date] )
+
+// Late rate one month earlier.
+Late Rate Last Month = CALCULATE ( [Late Rate], DATEADD ( dim_date[date], -1, MONTH ) )
+
+// Change in late rate from the month before. 0.02 means 2 percentage points.
+Late Rate Change =
+IF (
+    NOT ISBLANK ( [Late Rate] ) && NOT ISBLANK ( [Late Rate Last Month] ),
+    [Late Rate] - [Late Rate Last Month]
+)
+
+// ---------------------------------------------------------------------------
+// Labels and ranking
+// ---------------------------------------------------------------------------
+
+// A text label, so the meaning never depends on color alone. Above 10% matches the peak-month rule. 5% is my own warning line.
+Late Rate Status =
+SWITCH (
+    TRUE (),
+    ISBLANK ( [Late Rate] ), BLANK (),
+    [Late Rate] > 0.10, "High",
+    [Late Rate] > 0.05, "Watch",
+    "On track"
+)
+
+// Color that goes with the status label.
+Late Rate Color = SWITCH ( [Late Rate Status], "High", "#C0473A", "Watch", "#8C6E5D", "On track", "#5E4C42" )
+
+// Rank of a customer state by late rate, 1 = worst. States with under 100 deliveries are left out.
+State Late Rank =
+IF (
+    HASONEVALUE ( dim_customer[customer_state] ) && [Delivered Orders] >= 100,
+    RANKX (
+        FILTER ( ALLSELECTED ( dim_customer[customer_state] ), [Delivered Orders] >= 100 ),
+        [Late Rate],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+// Name of the seller on the drill-through page.
+Selected Seller = SELECTEDVALUE ( dim_seller[Seller], "All sellers" )
+
+// ---------------------------------------------------------------------------
+// Pareto and category
+// ---------------------------------------------------------------------------
+
+// Share of late orders from this seller group and every group before it.
+Running Late Share =
+VAR CurrentGroup = MAX ( dim_seller[seller_group] )
+RETURN
+    DIVIDE (
+        CALCULATE ( [Late Orders], dim_seller[seller_group] <= CurrentGroup, dim_seller[seller_group] >= 1 ),
+        CALCULATE ( [Late Orders], ALL ( dim_seller[seller_group] ), dim_seller[seller_group] >= 1 )
+    )
+
+// The same running share for all delivered orders, to compare against.
+Running Order Share =
+VAR CurrentGroup = MAX ( dim_seller[seller_group] )
+RETURN
+    DIVIDE (
+        CALCULATE ( [Delivered Orders], dim_seller[seller_group] <= CurrentGroup, dim_seller[seller_group] >= 1 ),
+        CALCULATE ( [Delivered Orders], ALL ( dim_seller[seller_group] ), dim_seller[seller_group] >= 1 )
+    )
+
+// Delivered orders that contain the category. DISTINCTCOUNT stops an order with 3 items from counting 3 times.
+Category Delivered Orders = CALCULATE ( DISTINCTCOUNT ( fact_order_items[order_id] ), fact_order_items[is_delivered] = TRUE () )
+
+// Late rate for orders that contain the category.
+Category Late Rate =
+DIVIDE (
+    CALCULATE ( DISTINCTCOUNT ( fact_order_items[order_id] ), fact_order_items[is_late] = TRUE () ),
+    [Category Delivered Orders]
+)
+
+// ---------------------------------------------------------------------------
+// Calculated columns (add these to the table named in front)
+// ---------------------------------------------------------------------------
+
+// Groups each delivered order by how early or late it was.
+fact_orders[Arrival] =
+SWITCH (
+    TRUE (),
+    ISBLANK ( fact_orders[estimate_gap_days] ), BLANK (),
+    fact_orders[estimate_gap_days] >= 8, "Early 8+ days",
+    fact_orders[estimate_gap_days] >= 1, "Early 1-7 days",
+    fact_orders[estimate_gap_days] = 0, "On the day",
+    fact_orders[estimate_gap_days] >= -3, "Late 1-3 days",
+    fact_orders[estimate_gap_days] >= -7, "Late 4-7 days",
+    "Late 8+ days"
+)
+
+// Sorts the Arrival groups from earliest to latest.
+fact_orders[Arrival Order] =
+SWITCH (
+    TRUE (),
+    ISBLANK ( fact_orders[estimate_gap_days] ), BLANK (),
+    fact_orders[estimate_gap_days] >= 8, 1,
+    fact_orders[estimate_gap_days] >= 1, 2,
+    fact_orders[estimate_gap_days] = 0, 3,
+    fact_orders[estimate_gap_days] >= -3, 4,
+    fact_orders[estimate_gap_days] >= -7, 5,
+    6
+)
+
+// Estimate gap with the extreme ends grouped at -30 and 40, so the chart stays readable.
+fact_orders[Gap Days Capped] =
+IF (
+    NOT ISBLANK ( fact_orders[estimate_gap_days] ),
+    MAX ( -30, MIN ( 40, fact_orders[estimate_gap_days] ) )
+)
+
+// Text version of the late flag, for labels.
+fact_orders[Delivery Result] = IF ( fact_orders[is_delivered], IF ( fact_orders[is_late], "Late", "On time" ) )
+
+// First 8 characters of the seller id. Short enough to read and still unique.
+dim_seller[Seller] = LEFT ( dim_seller[seller_id], 8 )
