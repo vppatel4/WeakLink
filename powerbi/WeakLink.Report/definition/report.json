@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "customTheme": {
+      "name": "weaklink_theme.json",
+      "reportVersionAtImport": {
+        "visual": "2.4.0",
+        "report": "3.0.0",
+        "page": "2.0.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "weaklink_theme.json",
+          "path": "weaklink_theme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "1_overview.png",
+          "path": "1_overview.png",
+          "type": "Image"
+        },
+        {
+          "name": "2_delivery_performance.png",
+          "path": "2_delivery_performance.png",
+          "type": "Image"
+        },
+        {
+          "name": "3_root_cause.png",
+          "path": "3_root_cause.png",
+          "type": "Image"
+        },
+        {
+          "name": "4_customer_impact.png",
+          "path": "4_customer_impact.png",
+          "type": "Image"
+        },
+        {
+          "name": "5_recommendation.png",
+          "path": "5_recommendation.png",
+          "type": "Image"
+        },
+        {
+          "name": "6_seller_detail.png",
+          "path": "6_seller_detail.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true
+  }
+}
