@@ -1,0 +1,198 @@
+{
+ "summary": {
+  "orders": 99441,
+  "delivered_orders": 96470,
+  "late_orders": 6534,
+  "on_time_rate": 0.9323,
+  "late_rate": 0.0677,
+  "avg_delivery_days": 12.5,
+  "avg_days_late": 10.62,
+  "avg_estimate_gap_days": 11.88,
+  "avg_review_score": 4.156,
+  "gmv": 13494400.74,
+  "freight_share": 0.1424,
+  "repeat_customer_rate": 0.0304
+ },
+ "monthly": [
+  {
+   "month": "2017-01-01",
+   "delivered_orders": 750,
+   "late_orders": 22,
+   "late_pct": 2.9,
+   "change_in_points": null,
+   "late_orders_year_to_date": 22
+  },
+  {
+   "month": "2017-02-01",
+   "delivered_orders": 1653,
+   "late_orders": 49,
+   "late_pct": 3.0,
+   "change_in_points": 0.0,
+   "late_orders_year_to_date": 71
+  },
+  {
+   "month": "2017-03-01",
+   "delivered_orders": 2546,
+   "late_orders": 116,
+   "late_pct": 4.6,
+   "change_in_points": 1.6,
+   "late_orders_year_to_date": 187
+  },
+  {
+   "month": "2017-04-01",
+   "delivered_orders": 2303,
+   "late_orders": 151,
+   "late_pct": 6.6,
+   "change_in_points": 2.0,
+   "late_orders_year_to_date": 338
+  },
+  {
+   "month": "2017-05-01",
+   "delivered_orders": 3545,
+   "late_orders": 106,
+   "late_pct": 3.0,
+   "change_in_points": -3.6,
+   "late_orders_year_to_date": 444
+  },
+  {
+   "month": "2017-06-01",
+   "delivered_orders": 3135,
+   "late_orders": 95,
+   "late_pct": 3.0,
+   "change_in_points": 0.0,
+   "late_orders_year_to_date": 539
+  },
+  {
+   "month": "2017-07-01",
+   "delivered_orders": 3872,
+   "late_orders": 108,
+   "late_pct": 2.8,
+   "change_in_points": -0.2,
+   "late_orders_year_to_date": 647
+  },
+  {
+   "month": "2017-08-01",
+   "delivered_orders": 4193,
+   "late_orders": 122,
+   "late_pct": 2.9,
+   "change_in_points": 0.1,
+   "late_orders_year_to_date": 769
+  },
+  {
+   "month": "2017-09-01",
+   "delivered_orders": 4150,
+   "late_orders": 182,
+   "late_pct": 4.4,
+   "change_in_points": 1.5,
+   "late_orders_year_to_date": 951
+  },
+  {
+   "month": "2017-10-01",
+   "delivered_orders": 4478,
+   "late_orders": 187,
+   "late_pct": 4.2,
+   "change_in_points": -0.2,
+   "late_orders_year_to_date": 1138
+  },
+  {
+   "month": "2017-11-01",
+   "delivered_orders": 7288,
+   "late_orders": 904,
+   "late_pct": 12.4,
+   "change_in_points": 8.2,
+   "late_orders_year_to_date": 2042
+  },
+  {
+   "month": "2017-12-01",
+   "delivered_orders": 5513,
+   "late_orders": 411,
+   "late_pct": 7.5,
+   "change_in_points": -4.9,
+   "late_orders_year_to_date": 2453
+  },
+  {
+   "month": "2018-01-01",
+   "delivered_orders": 7069,
+   "late_orders": 403,
+   "late_pct": 5.7,
+   "change_in_points": -1.8,
+   "late_orders_year_to_date": 403
+  },
+  {
+   "month": "2018-02-01",
+   "delivered_orders": 6555,
+   "late_orders": 926,
+   "late_pct": 14.1,
+   "change_in_points": 8.4,
+   "late_orders_year_to_date": 1329
+  },
+  {
+   "month": "2018-03-01",
+   "delivered_orders": 7003,
+   "late_orders": 1328,
+   "late_pct": 19.0,
+   "change_in_points": 4.8,
+   "late_orders_year_to_date": 2657
+  },
+  {
+   "month": "2018-04-01",
+   "delivered_orders": 6798,
+   "late_orders": 306,
+   "late_pct": 4.5,
+   "change_in_points": -14.5,
+   "late_orders_year_to_date": 2963
+  },
+  {
+   "month": "2018-05-01",
+   "delivered_orders": 6749,
+   "late_orders": 443,
+   "late_pct": 6.6,
+   "change_in_points": 2.1,
+   "late_orders_year_to_date": 3406
+  },
+  {
+   "month": "2018-06-01",
+   "delivered_orders": 6096,
+   "late_orders": 71,
+   "late_pct": 1.2,
+   "change_in_points": -5.4,
+   "late_orders_year_to_date": 3477
+  },
+  {
+   "month": "2018-07-01",
+   "delivered_orders": 6156,
+   "late_orders": 208,
+   "late_pct": 3.4,
+   "change_in_points": 2.2,
+   "late_orders_year_to_date": 3685
+  },
+  {
+   "month": "2018-08-01",
+   "delivered_orders": 6351,
+   "late_orders": 393,
+   "late_pct": 6.2,
+   "change_in_points": 2.8,
+   "late_orders_year_to_date": 4078
+  }
+ ],
+ "peak": [
+  {
+   "month_type": "Peak months",
+   "months": 3,
+   "delivered_orders": 20846,
+   "late_orders": 3158,
+   "late_pct": 15.1,
+   "pct_of_deliveries": 21.7,
+   "pct_of_late_orders": 48.4
+  },
+  {
+   "month_type": "Other months",
+   "months": 17,
+   "delivered_orders": 75357,
+   "late_orders": 3373,
+   "late_pct": 4.5,
+   "pct_of_deliveries": 78.3,
+   "pct_of_late_orders": 51.6
+  }
+ ]
+}

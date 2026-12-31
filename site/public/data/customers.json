@@ -1,0 +1,200 @@
+{
+ "stats": {
+  "n_on_time": 89443,
+  "n_late": 6381,
+  "median_on_time": 5.0,
+  "median_late": 1.0,
+  "means": {
+   "mean_a": 4.290386055923885,
+   "mean_b": 2.270490518727472,
+   "difference": 2.0198955371964127,
+   "ci_low": 1.9806100287057626,
+   "ci_high": 2.0591810456870627,
+   "t": 100.79084361802471,
+   "p_value": 0.0
+  },
+  "on_time_ci": [
+   4.2828544439008125,
+   4.297917667946957
+  ],
+  "late_ci": [
+   2.231933441239799,
+   2.3090475962151453
+  ],
+  "ranks": {
+   "u": 467430237.0,
+   "p_value": 0.0,
+   "chance_a_higher": 0.8189958487323371
+  },
+  "subgroups": [
+   {
+    "group": "Other months",
+    "late_reviewed": 3286,
+    "mean_a": 4.3079503382234225,
+    "mean_b": 2.469872185027389,
+    "difference": 1.8380781531960335,
+    "ci_low": 1.7816700469567834,
+    "ci_high": 1.8944862594352836,
+    "t": 63.88864957291223,
+    "p_value": 0.0
+   },
+   {
+    "group": "Peak months",
+    "late_reviewed": 3095,
+    "mean_a": 4.218673637551856,
+    "mean_b": 2.058804523424879,
+    "difference": 2.159869114126977,
+    "ci_low": 2.1049405067863516,
+    "ci_high": 2.214797721467602,
+    "t": 77.09280704957834,
+    "p_value": 0.0
+   },
+   {
+    "group": "Central-West",
+    "late_reviewed": 361,
+    "mean_a": 4.262755589527996,
+    "mean_b": 2.182825484764543,
+    "difference": 2.0799301047634526,
+    "ci_low": 1.920613319314416,
+    "ci_high": 2.239246890212489,
+    "t": 25.667611155649624,
+    "p_value": 8.583691602331176e-86
+   },
+   {
+    "group": "North",
+    "late_reviewed": 148,
+    "mean_a": 4.202942979767014,
+    "mean_b": 2.141891891891892,
+    "difference": 2.0610510878751223,
+    "ci_low": 1.8089426404065927,
+    "ci_high": 2.313159535343652,
+    "t": 16.142533400931363,
+    "p_value": 1.1057684130330242e-35
+   },
+   {
+    "group": "Northeast",
+    "late_reviewed": 1121,
+    "mean_a": 4.225617519735167,
+    "mean_b": 2.1810883140053523,
+    "difference": 2.0445292057298143,
+    "ci_low": 1.9510978287305665,
+    "ci_high": 2.137960582729062,
+    "t": 42.928883127202965,
+    "p_value": 3.2447622232077383e-252
+   },
+   {
+    "group": "South",
+    "late_reviewed": 799,
+    "mean_a": 4.303568669859416,
+    "mean_b": 2.3717146433041303,
+    "difference": 1.931854026555286,
+    "ci_low": 1.819811087525836,
+    "ci_high": 2.043896965584736,
+    "t": 33.842129476636764,
+    "p_value": 1.3666690385625044e-159
+   },
+   {
+    "group": "Southeast",
+    "late_reviewed": 3952,
+    "mean_a": 4.300506644652714,
+    "mean_b": 2.2882085020242915,
+    "difference": 2.0122981426284223,
+    "ci_low": 1.9620472960951436,
+    "ci_high": 2.062548989161701,
+    "t": 78.50938923072705,
+    "p_value": 0.0
+   }
+  ],
+  "region_test": {
+   "chi2": 577.5752707391463,
+   "degrees_of_freedom": 4,
+   "p_value": 1.1045957507272654e-123,
+   "smallest_expected_count": 121.64469783352338,
+   "cramers_v": 0.07737633514170936
+  },
+  "regions": [
+   {
+    "region": "Central-West",
+    "on_time": 5257,
+    "late": 367,
+    "late_rate": 0.06525604551920342
+   },
+   {
+    "region": "North",
+    "on_time": 1642,
+    "late": 154,
+    "late_rate": 0.08574610244988864
+   },
+   {
+    "region": "Northeast",
+    "on_time": 7894,
+    "late": 1150,
+    "late_rate": 0.127156125608138
+   },
+   {
+    "region": "South",
+    "on_time": 12998,
+    "late": 815,
+    "late_rate": 0.059002389053789905
+   },
+   {
+    "region": "Southeast",
+    "on_time": 62145,
+    "late": 4048,
+    "late_rate": 0.06115450274198178
+   }
+  ]
+ },
+ "byArrival": [
+  {
+   "arrival": "1. Early by 8+ days",
+   "reviewed_orders": 70929,
+   "avg_review_score": 4.32,
+   "low_review_pct": 9.0
+  },
+  {
+   "arrival": "2. Early by 1-7 days",
+   "reviewed_orders": 17234,
+   "avg_review_score": 4.2,
+   "low_review_pct": 10.2
+  },
+  {
+   "arrival": "3. On the promised day",
+   "reviewed_orders": 1280,
+   "avg_review_score": 4.03,
+   "low_review_pct": 12.4
+  },
+  {
+   "arrival": "4. Late by 1-3 days",
+   "reviewed_orders": 1852,
+   "avg_review_score": 3.29,
+   "low_review_pct": 32.1
+  },
+  {
+   "arrival": "5. Late by 4-7 days",
+   "reviewed_orders": 1748,
+   "avg_review_score": 2.1,
+   "low_review_pct": 67.7
+  },
+  {
+   "arrival": "6. Late by 8+ days",
+   "reviewed_orders": 2781,
+   "avg_review_score": 1.7,
+   "low_review_pct": 79.3
+  }
+ ],
+ "lowReviews": [
+  {
+   "delivery_result": "On time",
+   "reviewed_orders": 89443,
+   "low_reviews": 8289,
+   "low_review_rate": 0.0927
+  },
+  {
+   "delivery_result": "Late",
+   "reviewed_orders": 6381,
+   "low_reviews": 3983,
+   "low_review_rate": 0.6242
+  }
+ ]
+}
