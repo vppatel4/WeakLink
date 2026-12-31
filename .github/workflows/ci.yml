@@ -10,6 +10,24 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: weaklink
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: weaklink
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U weaklink"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      POSTGRES_USER: weaklink
+      POSTGRES_PASSWORD: ci_only
+      POSTGRES_DB: weaklink
+      POSTGRES_PORT: "5433"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -17,7 +35,21 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      # The raw data is not in Git, so tests that need the loaded database are skipped here.
+
+      # The raw data is not in Git. It is downloaded once and then kept in the cache.
+      - id: data
+        uses: actions/cache@v6
+        with:
+          path: data/raw/*.csv
+          key: olist-csv-v1
+      - if: steps.data.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL --retry 3 -o olist.zip https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce
+          unzip -q olist.zip -d data/raw
+
+      - run: python python/load_raw.py
+      - run: python python/run_quality_checks.py
+      - run: python python/run_sql.py sql/01_staging.sql sql/03_star_schema.sql sql/04_kpi_views.sql
       - run: python -m pytest -q -rs
 
   site:
