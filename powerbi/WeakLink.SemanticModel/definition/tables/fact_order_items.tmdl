@@ -1,0 +1,71 @@
+table fact_order_items
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column item_number
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: item_number
+
+	column product_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column seller_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column customer_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column purchase_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+	column is_sales_order
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_sales_order
+
+	column is_delivered
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+	column is_late
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_late
+
+	column price
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: price
+
+	column freight
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: freight
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_order_items.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"order_id", type text}, {"item_number", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"customer_id", type text}, {"purchase_date", type date}, {"is_sales_order", type logical}, {"is_delivered", type logical}, {"is_late", type logical}, {"price", type number}, {"freight", type number}}, "en-US")
+				in
+				    Typed

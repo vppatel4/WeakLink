@@ -1,0 +1,230 @@
+table _Measures
+
+	/// Every order placed, whatever its status.
+	measure Orders = COUNTROWS ( fact_orders )
+		formatString: #,0
+		displayFolder: Basic counts and sums
+
+	/// Orders that arrived and have a delivery date.
+	measure 'Delivered Orders' = CALCULATE ( [Orders], fact_orders[is_delivered] = TRUE () )
+		formatString: #,0
+		displayFolder: Basic counts and sums
+
+	/// Delivered orders that arrived after the promised date.
+	measure 'Late Orders' = CALCULATE ( [Orders], fact_orders[is_late] = TRUE () )
+		formatString: #,0
+		displayFolder: Basic counts and sums
+
+	/// Total item price, without canceled or unavailable orders.
+	measure GMV = CALCULATE ( SUM ( fact_orders[total_price] ), fact_orders[is_sales_order] = TRUE () )
+		formatString: \R\$ #,0
+		displayFolder: Basic counts and sums
+
+	/// Total shipping cost for the same orders as GMV.
+	measure Freight = CALCULATE ( SUM ( fact_orders[total_freight] ), fact_orders[is_sales_order] = TRUE () )
+		formatString: \R\$ #,0
+		displayFolder: Basic counts and sums
+
+	/// Shipping as a share of what customers paid. DIVIDE avoids an error when the total is zero.
+	measure 'Freight Share' = DIVIDE ( [Freight], [GMV] + [Freight] )
+		formatString: 0.0%
+		displayFolder: Basic counts and sums
+
+	/// Share of delivered orders that were late. Adding 0 shows 0% instead of an empty cell when nothing was late.
+	measure 'Late Rate' = DIVIDE ( [Late Orders] + 0, [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: Delivery KPIs
+
+	/// Share of delivered orders that arrived by the promised date.
+	measure 'On-Time Rate' = DIVIDE ( [Delivered Orders] - [Late Orders], [Delivered Orders] )
+		formatString: 0.0%
+		displayFolder: Delivery KPIs
+
+	/// Average days from purchase to delivery. AVERAGE skips blanks, so undelivered orders are left out.
+	measure 'Avg Delivery Days' = AVERAGE ( fact_orders[delivery_days] )
+		formatString: 0.0
+		displayFolder: Delivery KPIs
+
+	/// How late the late orders were. The gap is negative for late orders, so the sign is flipped.
+	measure 'Avg Days Late' = - CALCULATE ( AVERAGE ( fact_orders[estimate_gap_days] ), fact_orders[is_late] = TRUE () )
+		formatString: 0.0
+		displayFolder: Delivery KPIs
+
+	/// Average days between the promise and the arrival. Positive means early.
+	measure 'Avg Estimate Gap' = AVERAGE ( fact_orders[estimate_gap_days] )
+		formatString: 0.0
+		displayFolder: Delivery KPIs
+
+	/// Average days from purchase to carrier handoff.
+	measure 'Avg Seller Days' = AVERAGE ( fact_orders[seller_days] )
+		formatString: 0.0
+		displayFolder: Delivery KPIs
+
+	/// Average days from carrier handoff to the customer.
+	measure 'Avg Transit Days' = AVERAGE ( fact_orders[transit_days] )
+		formatString: 0.0
+		displayFolder: Delivery KPIs
+
+	/// Delivered orders with a review.
+	measure 'Reviewed Orders' = CALCULATE ( COUNT ( fact_orders[review_score] ), fact_orders[is_delivered] = TRUE () )
+		formatString: #,0
+		displayFolder: Customer KPIs
+
+	/// Average stars for delivered orders.
+	measure 'Avg Review Score' = CALCULATE ( AVERAGE ( fact_orders[review_score] ), fact_orders[is_delivered] = TRUE () )
+		formatString: 0.00
+		displayFolder: Customer KPIs
+
+	/// Average stars when the order was on time.
+	measure 'Avg Review On Time' = CALCULATE ( [Avg Review Score], fact_orders[is_late] = FALSE () )
+		formatString: 0.00
+		displayFolder: Customer KPIs
+
+	/// Average stars when the order was late.
+	measure 'Avg Review Late' = CALCULATE ( [Avg Review Score], fact_orders[is_late] = TRUE () )
+		formatString: 0.00
+		displayFolder: Customer KPIs
+
+	/// Share of reviewed orders with 1 or 2 stars.
+	measure 'Low Review Rate' =
+			DIVIDE (
+			    CALCULATE ( [Reviewed Orders], fact_orders[review_score] <= 2 ),
+			    [Reviewed Orders]
+			)
+		formatString: 0.0%
+		displayFolder: Customer KPIs
+
+	/// Share of customers with two or more sales orders.
+	measure 'Repeat Customer Rate' =
+			VAR OrdersPerCustomer =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( dim_customer[customer_unique_id] ),
+			            "OrderCount", CALCULATE ( [Orders], fact_orders[is_sales_order] = TRUE () )
+			        ),
+			        [OrderCount] >= 1
+			    )
+			RETURN
+			    DIVIDE (
+			        COUNTROWS ( FILTER ( OrdersPerCustomer, [OrderCount] >= 2 ) ),
+			        COUNTROWS ( OrdersPerCustomer )
+			    )
+		formatString: 0.0%
+		displayFolder: Customer KPIs
+
+	/// GMV one month earlier. DATEADD moves the current dates back by a month.
+	measure 'GMV Last Month' = CALCULATE ( [GMV], DATEADD ( dim_date[date], -1, MONTH ) )
+		formatString: \R\$ #,0
+		displayFolder: Time intelligence
+
+	/// Month-over-month change in GMV. Starts in February 2017, because December 2016 had only one order.
+	measure 'GMV MoM %' =
+			IF (
+			    MIN ( dim_date[date] ) > DATE ( 2017, 1, 1 ),
+			    DIVIDE ( [GMV] - [GMV Last Month], [GMV Last Month] )
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time intelligence
+
+	/// Running GMV from January to the current date in the same year.
+	measure 'GMV YTD' = TOTALYTD ( [GMV], dim_date[date] )
+		formatString: \R\$ #,0
+		displayFolder: Time intelligence
+
+	/// Late rate one month earlier.
+	measure 'Late Rate Last Month' = CALCULATE ( [Late Rate], DATEADD ( dim_date[date], -1, MONTH ) )
+		formatString: 0.0%
+		displayFolder: Time intelligence
+
+	/// Change in late rate from the month before. 0.02 means 2 percentage points.
+	measure 'Late Rate Change' =
+			IF (
+			    NOT ISBLANK ( [Late Rate] ) && NOT ISBLANK ( [Late Rate Last Month] ),
+			    [Late Rate] - [Late Rate Last Month]
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time intelligence
+
+	/// A text label, so the meaning never depends on color alone. Above 10% matches the peak-month rule. 5% is my own warning line.
+	measure 'Late Rate Status' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [Late Rate] ), BLANK (),
+			    [Late Rate] > 0.10, "High",
+			    [Late Rate] > 0.05, "Watch",
+			    "On track"
+			)
+		displayFolder: Labels and ranking
+
+	/// Color that goes with the status label.
+	measure 'Late Rate Color' = SWITCH ( [Late Rate Status], "High", "#C0473A", "Watch", "#8C6E5D", "On track", "#5E4C42" )
+		displayFolder: Labels and ranking
+
+	/// Rank of a customer state by late rate, 1 = worst. States with under 100 deliveries are left out.
+	measure 'State Late Rank' =
+			IF (
+			    HASONEVALUE ( dim_customer[customer_state] ) && [Delivered Orders] >= 100,
+			    RANKX (
+			        FILTER ( ALLSELECTED ( dim_customer[customer_state] ), [Delivered Orders] >= 100 ),
+			        [Late Rate],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		displayFolder: Labels and ranking
+
+	/// Name of the seller on the drill-through page.
+	measure 'Selected Seller' = SELECTEDVALUE ( dim_seller[Seller], "All sellers" )
+		displayFolder: Labels and ranking
+
+	/// Share of late orders from this seller group and every group before it.
+	measure 'Running Late Share' =
+			VAR CurrentGroup = MAX ( dim_seller[seller_group] )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Late Orders], dim_seller[seller_group] <= CurrentGroup, dim_seller[seller_group] >= 1 ),
+			        CALCULATE ( [Late Orders], ALL ( dim_seller[seller_group] ), dim_seller[seller_group] >= 1 )
+			    )
+		formatString: 0.0%
+		displayFolder: Pareto and category
+
+	/// The same running share for all delivered orders, to compare against.
+	measure 'Running Order Share' =
+			VAR CurrentGroup = MAX ( dim_seller[seller_group] )
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Delivered Orders], dim_seller[seller_group] <= CurrentGroup, dim_seller[seller_group] >= 1 ),
+			        CALCULATE ( [Delivered Orders], ALL ( dim_seller[seller_group] ), dim_seller[seller_group] >= 1 )
+			    )
+		formatString: 0.0%
+		displayFolder: Pareto and category
+
+	/// Delivered orders that contain the category. DISTINCTCOUNT stops an order with 3 items from counting 3 times.
+	measure 'Category Delivered Orders' = CALCULATE ( DISTINCTCOUNT ( fact_order_items[order_id] ), fact_order_items[is_delivered] = TRUE () )
+		formatString: #,0
+		displayFolder: Pareto and category
+
+	/// Late rate for orders that contain the category.
+	measure 'Category Late Rate' =
+			DIVIDE (
+			    CALCULATE ( DISTINCTCOUNT ( fact_order_items[order_id] ), fact_order_items[is_late] = TRUE () ),
+			    [Category Delivered Orders]
+			)
+		formatString: 0.0%
+		displayFolder: Pareto and category
+
+	column Blank
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Blank
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Blank = text], {})
+				in
+				    Source

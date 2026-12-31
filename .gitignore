@@ -29,3 +29,6 @@ site/dist/
 .idea/
 .DS_Store
 ~$*
+
+# power bi local cache and settings
+**/.pbi/

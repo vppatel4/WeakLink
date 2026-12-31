@@ -11,7 +11,7 @@ else
   PYTHON := .venv/bin/python
 endif
 
-.PHONY: help install up down psql load quality model kpis analyze test
+.PHONY: help install up down psql load quality model kpis analyze export excel test
 
 help:
 	@echo make install - create the virtual environment and install packages
@@ -23,6 +23,8 @@ help:
 	@echo make model   - build the staging tables and star schema
 	@echo make kpis    - create the KPI views
 	@echo make analyze - run the analysis
+	@echo make export  - write the CSV files for Power BI
+	@echo make excel   - create the Excel workbook, without the Pivot sheet
 	@echo make test    - run the tests
 
 install:
@@ -56,6 +58,12 @@ analyze:
 	$(PYTHON) python/stats_tests.py
 	$(PYTHON) python/impact_estimate.py
 	$(PYTHON) -m nbconvert --to notebook --execute --inplace notebooks/eda.ipynb
+
+export:
+	$(PYTHON) python/export_mart.py
+
+excel:
+	$(PYTHON) python/make_excel.py
 
 test:
 	$(PYTHON) -m pytest -q

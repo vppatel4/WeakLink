@@ -67,6 +67,7 @@ To count orders in this table, count distinct `order_id`. Counting rows would co
 |---|---|
 | seller_id | Seller key |
 | seller_city, seller_state | Location |
+| seller_group | 1 to 10. Group 1 is the 10% of sellers with the most late orders. Empty if the seller has no delivered single-seller order. |
 
 ## dim_product (grain: one product)
 

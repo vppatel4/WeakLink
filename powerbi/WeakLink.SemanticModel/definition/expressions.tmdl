@@ -1,0 +1,3 @@
+/// Folder that holds the CSV files made by python/export_mart.py.
+expression DataFolder = "D:\Projects\WeakLink\exports" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+

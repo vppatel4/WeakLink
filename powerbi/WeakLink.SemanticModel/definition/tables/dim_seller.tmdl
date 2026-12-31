@@ -1,0 +1,37 @@
+table dim_seller
+
+	column seller_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	column seller_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column seller_group
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: seller_group
+
+	/// First 8 characters of the seller id. Short enough to read and still unique.
+	column Seller = LEFT ( dim_seller[seller_id], 8 )
+		dataType: string
+		summarizeBy: none
+
+	partition dim_seller = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_seller.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    EmptyToNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyToNull, {{"seller_id", type text}, {"seller_city", type text}, {"seller_state", type text}, {"seller_group", Int64.Type}}, "en-US")
+				in
+				    Typed
