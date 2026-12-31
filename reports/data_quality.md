@@ -32,7 +32,7 @@ The raw tables are never edited. These decisions are applied in the staging and 
 | status is delivered but delivery date is missing | 96,478 | 8 | 0.01% | Flag | Keep the order, but leave it out of delivery KPIs because lateness cannot be measured. |
 | product without a category | 32,951 | 610 | 1.85% | Keep | Label the category `unknown`. The sale and delivery are still valid. |
 | product category without an English translation | 32,341 | 13 | 0.04% | Keep | Add the missing English names by hand in staging. |
-| handed to carrier before it was purchased | 99,441 | 166 | 0.17% | Keep | Carrier handoff is not used in any KPI. Purchase and delivery dates are still in order. |
-| delivered before it was handed to carrier | 99,441 | 23 | 0.02% | Keep | Same reason: only the handoff time looks wrong, and no KPI uses it. |
+| handed to carrier before it was purchased | 99,441 | 166 | 0.17% | Flag | Keep the order. Its seller and transit days are left empty because the handoff time is wrong. |
+| delivered before it was handed to carrier | 99,441 | 23 | 0.02% | Flag | Same treatment. Lateness still works because it does not use the handoff time. |
 | order with no items | 99,441 | 775 | 0.78% | Keep | Most were canceled or unavailable. They count as orders placed but add no revenue. |
 | delivered order with no review | 96,478 | 646 | 0.67% | Keep | Left out of review KPIs only. A missing review is not a zero. |

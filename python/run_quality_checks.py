@@ -13,8 +13,8 @@ DECISIONS = {
     9: ("Flag", "Keep the order, but leave it out of delivery KPIs because lateness cannot be measured."),
     10: ("Keep", "Label the category `unknown`. The sale and delivery are still valid."),
     11: ("Keep", "Add the missing English names by hand in staging."),
-    13: ("Keep", "Carrier handoff is not used in any KPI. Purchase and delivery dates are still in order."),
-    14: ("Keep", "Same reason: only the handoff time looks wrong, and no KPI uses it."),
+    13: ("Flag", "Keep the order. Its seller and transit days are left empty because the handoff time is wrong."),
+    14: ("Flag", "Same treatment. Lateness still works because it does not use the handoff time."),
     20: ("Keep", "Most were canceled or unavailable. They count as orders placed but add no revenue."),
     21: ("Keep", "Left out of review KPIs only. A missing review is not a zero."),
 }
