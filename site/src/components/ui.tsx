@@ -32,7 +32,7 @@ type Cell = string | number
 export function DataTable({ head, rows, numeric = [] }: { head: string[]; rows: Cell[][]; numeric?: number[] }) {
   const cls = (i: number) => (numeric.includes(i) ? css.num : undefined)
   return (
-    <div className={css.scroll}>
+    <div className={css.scroll} tabIndex={0} role="region" aria-label={`Table: ${head.join(', ')}`}>
       <table className={css.table}>
         <thead><tr>{head.map((h, i) => <th key={h} scope="col" className={cls(i)}>{h}</th>)}</tr></thead>
         <tbody>{rows.map((r, y) => <tr key={y}>{r.map((c, i) => <td key={i} className={cls(i)}>{c}</td>)}</tr>)}</tbody>
