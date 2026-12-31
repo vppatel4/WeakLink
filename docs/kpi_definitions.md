@@ -1,6 +1,6 @@
 # KPI Definitions
 
-**Status: draft.** These definitions were written before any analysis. The views are built in the SQL modeling phase, and any definition that changes after the data checks will be updated here with the reason.
+These definitions were written before the analysis. After the data checks I added the supporting measures at the end, and no KPI formula changed.
 
 ## Shared rules
 
@@ -35,4 +35,19 @@
 |---|---|---|---|---|
 | Revenue (GMV) | Total value of items sold | sum of item price | `mart.kpi_gmv` | Sales orders only. Freight is not included. This is the marketplace's sales value, not its profit. |
 | Freight share | Part of what the customer pays that is shipping | sum of freight ÷ (sum of price + sum of freight) | `mart.kpi_freight_share` | Sales orders only. Calculated from totals, not as an average of each order's share. |
-| Orders per month | Number of orders placed each month | count of orders by purchase month | `mart.kpi_orders_per_month` | Counts every status, because it measures demand. Partial first and last months are flagged. |
+| Orders per month | Number of orders placed each month | count of orders by purchase month | `mart.kpi_orders_per_month` | Counts every status, because it measures demand. Months outside January 2017 to August 2018 are flagged because they have very few orders. |
+
+`mart.kpi_summary` shows every overall KPI in one row.
+
+## Supporting measures
+
+These are not KPIs. They help explain where a delay happens.
+
+| Measure | Formula | Notes |
+|---|---|---|
+| Seller days | carrier handoff date − purchase date | Empty when the handoff time is missing or impossible |
+| Transit days | delivered date − carrier handoff date | Same rule. Seller days + transit days = delivery days. |
+| Seller missed deadline | carrier handoff date > seller's shipping deadline | Uses the latest deadline if the order has several items |
+| Peak month | a month from January 2017 to August 2018 with a late rate above 10% | Chosen after seeing the monthly rates, so it describes this data and is not a target |
+
+Seller and route analysis uses orders with exactly one seller, so a late order is never blamed on the wrong seller.
