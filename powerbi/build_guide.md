@@ -131,7 +131,7 @@ Background: `3_root_cause.png`
 | Text box | Page title |  |  | 28, 14, 760, 64 |
 | Slicer |  | Values: dim_date.year |  | 884, 14, 180, 64 |
 | Slicer |  | Values: dim_customer.customer_region |  | 1068, 14, 180, 64 |
-| Matrix | Late rate by route: seller state (rows) to customer state (columns) | Rows: dim_seller.seller_state; Columns: dim_customer.customer_state; Values: Late Rate | dim_seller.seller_state is SP, MG, PR, RJ, SC; dim_customer.customer_state is SP, RJ, MG, RS, PR, SC, BA, DF; Delivered Orders is at least 100 | 44, 94, 616, 290 |
+| Matrix | Late rate by route: seller state (rows) to customer state (columns) | Rows: dim_seller.seller_state; Columns: dim_customer.customer_state; Values: Route Late Rate | dim_seller.seller_state is SP, MG, PR, RJ, SC; dim_customer.customer_state is SP, RJ, MG, RS, PR, SC, BA, DF | 44, 94, 616, 290 |
 | Stacked bar chart | Average days in each stage | Category: fact_orders.Delivery Result; Y: Avg Seller Days, Avg Transit Days | fact_orders.Delivery Result is not blank | 40, 414, 296, 196 |
 | Table | Sellers (right-click to drill through) | Values: dim_seller.Seller, Late Orders, Late Rate | Late Orders is at least 1; dim_seller.Seller is not blank | 368, 414, 296, 196 |
 | Clustered bar chart | Late rate by product category | Category: dim_product.category; Y: Category Late Rate | Category Delivered Orders is at least 2500 | 700, 94, 536, 244 |
@@ -182,6 +182,7 @@ Background: `6_seller_detail.png`
 | Clustered column chart | Delivered and late orders by month | Category: dim_date.month_start; Y: Delivered Orders, Late Orders | dim_date.month_start from Jan 2017 to Aug 2018 | 44, 216, 720, 392 |
 | Table | Sales by month | Values: dim_date.month_start, GMV, GMV MoM %, GMV YTD | dim_date.month_start from Jan 2017 to Aug 2018; Orders is at least 1 | 804, 216, 432, 392 |
 | Text box | So what? line |  |  | 44, 638, 1192, 44 |
+
 ## 9. Color the high values
 
 For `Late rate by purchase month` and `Late rate by customer state`:
@@ -189,7 +190,7 @@ For `Late rate by purchase month` and `Late rate by customer state`:
 1. Open **Format > Columns** (or **Bars**) **> Color** and select **fx**.
 2. Set **Format style** to Field value and choose `Late Rate Color`.
 
-For the route matrix, use **Cell elements > Background color > fx** with the same measure.
+For the route matrix, use **Cell elements > Background color > fx** with `Route Color`.
 
 ## 10. Set up the drill-through
 

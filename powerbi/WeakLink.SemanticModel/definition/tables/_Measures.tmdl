@@ -160,6 +160,15 @@ table _Measures
 	measure 'Late Rate Color' = SWITCH ( [Late Rate Status], "High", "#C0473A", "Watch", "#8C6E5D", "On track", "#5E4C42" )
 		displayFolder: Labels and ranking
 
+	/// Late rate for a route, left empty under 100 deliveries because a rate from a few orders means little.
+	measure 'Route Late Rate' = IF ( [Delivered Orders] >= 100, [Late Rate] )
+		formatString: 0.0%
+		displayFolder: Labels and ranking
+
+	/// Cell color for the route matrix. Empty cells get no color.
+	measure 'Route Color' = IF ( NOT ISBLANK ( [Route Late Rate] ), [Late Rate Color] )
+		displayFolder: Labels and ranking
+
 	/// Rank of a customer state by late rate, 1 = worst. States with under 100 deliveries are left out.
 	measure 'State Late Rank' =
 			IF (
