@@ -112,6 +112,8 @@ make site      # build the case-study site
 
 To open the site on your computer, run `npm run dev` in the `site` folder and open the address it prints. The site's data is already in the repository, so on a fresh copy you only need `npm ci` first, without the database.
 
+GitHub Actions runs all the tests after each push. It downloads the dataset from Kaggle and loads it into a temporary database, so the raw files stay out of the repository.
+
 On Windows, run the commands from Git Bash. `make excel` creates the workbook again, but without its PivotTable sheet.
 
 To refresh the Power BI report on another computer, change its `DataFolder` parameter to the path of your `exports` folder.
