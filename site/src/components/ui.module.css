@@ -8,8 +8,9 @@
   box-shadow: 0 12px 32px rgba(10, 7, 5, 0.35);
 }
 .panel h2 { margin-bottom: 4px; }
+.panel h2 + :not(p) { margin-top: 12px; }
 .note { color: var(--sand); font-size: 0.9375rem; margin-bottom: 16px; }
-.soWhat { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--glass-line); }
+.soWhat { max-width: none; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--glass-line); }
 .soWhat b { font: 400 1.25rem/1 var(--heading); color: var(--gold); margin-right: 8px; }
 
 .tile {
@@ -37,7 +38,9 @@
 .table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .table th { color: var(--sand); font-weight: 500; }
 .table th, .table td { padding: 8px 12px 8px 0; text-align: left; border-bottom: 1px solid rgba(255, 244, 230, 0.1); vertical-align: top; }
-.table .num { font-family: var(--mono); font-size: 0.875rem; text-align: right; white-space: nowrap; }
+.table .num { text-align: right; white-space: nowrap; }
+.table td.num { font-family: var(--mono); font-size: 0.875rem; }
+.table th:last-child, .table td:last-child { padding-right: 0; }
 .scroll { overflow-x: auto; }
 .details { margin-top: 12px; }
 .details summary { cursor: pointer; color: var(--sand); font-size: 0.875rem; }

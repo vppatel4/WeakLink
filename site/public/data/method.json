@@ -1,0 +1,54 @@
+{
+ "critical": 13,
+ "criticalFailed": 0,
+ "warnings": [
+  {
+   "check": "extra reviews for the same order",
+   "issues": 551,
+   "action": "Drop extras",
+   "reason": "Keep the most recently answered review per order, so each order counts once."
+  },
+  {
+   "check": "status is delivered but delivery date is missing",
+   "issues": 8,
+   "action": "Flag",
+   "reason": "Keep the order, but leave it out of delivery KPIs because lateness cannot be measured."
+  },
+  {
+   "check": "product without a category",
+   "issues": 610,
+   "action": "Keep",
+   "reason": "Label the category `unknown`. The sale and delivery are still valid."
+  },
+  {
+   "check": "product category without an English translation",
+   "issues": 13,
+   "action": "Keep",
+   "reason": "Add the missing English names by hand in staging."
+  },
+  {
+   "check": "handed to carrier before it was purchased",
+   "issues": 166,
+   "action": "Flag",
+   "reason": "Keep the order. Its seller and transit days are left empty because the handoff time is wrong."
+  },
+  {
+   "check": "delivered before it was handed to carrier",
+   "issues": 23,
+   "action": "Flag",
+   "reason": "Same treatment. Lateness still works because it does not use the handoff time."
+  },
+  {
+   "check": "order with no items",
+   "issues": 775,
+   "action": "Keep",
+   "reason": "Most were canceled or unavailable. They count as orders placed but add no revenue."
+  },
+  {
+   "check": "delivered order with no review",
+   "issues": 646,
+   "action": "Keep",
+   "reason": "Left out of review KPIs only. A missing review is not a zero."
+  }
+ ]
+}

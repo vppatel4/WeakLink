@@ -329,7 +329,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "filter020",
+        "name": "filter019",
         "field": {
           "Column": {
             "Expression": {
@@ -402,7 +402,7 @@
         "howCreated": "User"
       },
       {
-        "name": "filter021",
+        "name": "filter020",
         "field": {
           "Measure": {
             "Expression": {

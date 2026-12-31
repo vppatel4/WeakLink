@@ -61,11 +61,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Late Rate"
+                  "Property": "Route Late Rate"
                 }
               },
-              "queryRef": "_Measures.Late Rate",
-              "nativeQueryRef": "Late Rate"
+              "queryRef": "_Measures.Route Late Rate",
+              "nativeQueryRef": "Route Late Rate"
             }
           ]
         }
@@ -188,7 +188,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Late Rate Color"
+                      "Property": "Route Color"
                     }
                   }
                 }
@@ -203,7 +203,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Late Rate"
+            "metadata": "_Measures.Route Late Rate"
           }
         }
       ],
@@ -277,7 +277,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Late Rate"
+            "metadata": "_Measures.Route Late Rate"
           }
         }
       ]
@@ -537,55 +537,6 @@
                       }
                     ]
                   ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "filter008",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Delivered Orders"
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "_Measures",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 2,
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "t"
-                        }
-                      },
-                      "Property": "Delivered Orders"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "100L"
-                    }
-                  }
                 }
               }
             }

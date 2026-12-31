@@ -1,0 +1,97 @@
+{
+ "impact": {
+  "low_rate_late": 0.6241968343519825,
+  "low_rate_on_time": 0.09267354628087161,
+  "rio": {
+   "extra_days": 10,
+   "peak_months": 3,
+   "orders": 2755,
+   "late_before": 860,
+   "late_avoided": 412,
+   "late_rate_before": 0.3121597096188748,
+   "late_rate_after": 0.16261343012704174,
+   "low_reviews_avoided": 218.98759468529767,
+   "transit_normal": 10.1,
+   "transit_peak": 18.5,
+   "promise_normal": 27.4,
+   "promise_peak": 25.4
+  },
+  "sellers": {
+   "months": 20,
+   "orders": 5443,
+   "late_rate_missed": 0.2676832629064854,
+   "late_rate_met": 0.055895283112418606,
+   "late_avoided": 1152.7619740191058,
+   "low_reviews_avoided": 612.7198347939795
+  }
+ },
+ "estimateGap": [
+  {
+   "arrival": "1. Early by 15+ days",
+   "delivered_orders": 34939,
+   "pct_of_deliveries": 36.2
+  },
+  {
+   "arrival": "2. Early by 8-14 days",
+   "delivered_orders": 36364,
+   "pct_of_deliveries": 37.7
+  },
+  {
+   "arrival": "3. Early by 1-7 days",
+   "delivered_orders": 17341,
+   "pct_of_deliveries": 18.0
+  },
+  {
+   "arrival": "4. On the promised day",
+   "delivered_orders": 1292,
+   "pct_of_deliveries": 1.3
+  },
+  {
+   "arrival": "5. Late by 1-7 days",
+   "delivered_orders": 3672,
+   "pct_of_deliveries": 3.8
+  },
+  {
+   "arrival": "6. Late by 8+ days",
+   "delivered_orders": 2862,
+   "pct_of_deliveries": 3.0
+  }
+ ],
+ "extraDays": [
+  {
+   "extra_days": 0,
+   "delivered_orders": 2755,
+   "late_orders": 860,
+   "would_be_on_time": 0,
+   "new_late_pct": 31.2
+  },
+  {
+   "extra_days": 3,
+   "delivered_orders": 2755,
+   "late_orders": 860,
+   "would_be_on_time": 130,
+   "new_late_pct": 26.5
+  },
+  {
+   "extra_days": 7,
+   "delivered_orders": 2755,
+   "late_orders": 860,
+   "would_be_on_time": 303,
+   "new_late_pct": 20.2
+  },
+  {
+   "extra_days": 10,
+   "delivered_orders": 2755,
+   "late_orders": 860,
+   "would_be_on_time": 412,
+   "new_late_pct": 16.3
+  },
+  {
+   "extra_days": 14,
+   "delivered_orders": 2755,
+   "late_orders": 860,
+   "would_be_on_time": 522,
+   "new_late_pct": 12.3
+  }
+ ]
+}
