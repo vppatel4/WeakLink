@@ -11,7 +11,7 @@ else
   PYTHON := .venv/bin/python
 endif
 
-.PHONY: help install up down psql load quality test
+.PHONY: help install up down psql load quality model kpis analyze test
 
 help:
 	@echo make install - create the virtual environment and install packages
@@ -20,6 +20,9 @@ help:
 	@echo make psql    - open a SQL prompt in the database
 	@echo make load    - load the CSV files and write the data profile
 	@echo make quality - run the data quality checks
+	@echo make model   - build the staging tables and star schema
+	@echo make kpis    - create the KPI views
+	@echo make analyze - run the analysis
 	@echo make test    - run the tests
 
 install:
@@ -41,6 +44,15 @@ load:
 
 quality:
 	$(PYTHON) python/run_quality_checks.py
+
+model:
+	$(PYTHON) python/run_sql.py sql/01_staging.sql sql/03_star_schema.sql sql/04_kpi_views.sql
+
+kpis:
+	$(PYTHON) python/run_sql.py sql/04_kpi_views.sql
+
+analyze:
+	$(PYTHON) python/run_analysis_queries.py
 
 test:
 	$(PYTHON) -m pytest -q
