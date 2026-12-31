@@ -1,0 +1,31 @@
+# raw data and large exports
+data/*
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+exports/
+
+# secrets
+.env
+
+# private notes
+EXPLANATION.md
+
+# power bi files (a small final .pbix can be added with git add -f)
+*.pbix
+
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# website
+node_modules/
+site/dist/
+
+# editor and system files
+.vscode/
+.idea/
+.DS_Store
+~$*
