@@ -53,6 +53,9 @@ kpis:
 
 analyze:
 	$(PYTHON) python/run_analysis_queries.py
+	$(PYTHON) python/stats_tests.py
+	$(PYTHON) python/impact_estimate.py
+	$(PYTHON) -m nbconvert --to notebook --execute --inplace notebooks/eda.ipynb
 
 test:
 	$(PYTHON) -m pytest -q
